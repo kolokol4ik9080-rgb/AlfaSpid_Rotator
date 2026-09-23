@@ -1,0 +1,4 @@
+g++ -c DDEServer.cpp -o DDEServer.o
+ar rcs libDDEServer.a DDEServer.o
+g++ main_test.cpp -o test_ddeserver.exe -L. -lDDEServer
+.\test_ddeserver.exe
