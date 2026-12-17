@@ -1,5 +1,4 @@
 #include "DDEServer/DDEServer.h"
-#include "MD01Status/MD01Status.h"
 #include <chrono>
 #include <thread>
 #include <fstream>
@@ -7,10 +6,6 @@
 #include <iostream>
 
 int main() {
-    MD01Status::SetOnPositionUpdate([](double az, double el) {
-        std::cout << "[MD01] Current position: AZ=" << az << " EL=" << el << std::endl;
-        });
-    MD01Status::Start("COM5", 600, 1000);
     // Запускаем DDE-сервер
     DDEServer::Start("orbitron", "tracking", "TrackingDataEx");
     std::this_thread::sleep_for(std::chrono::seconds(5));
@@ -51,7 +46,6 @@ int main() {
         std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     }
     DDEServer::Stop();
-    MD01Status::Stop();
 
     return 0;
 }
